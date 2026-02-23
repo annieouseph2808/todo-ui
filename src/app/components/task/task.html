@@ -1,0 +1,17 @@
+<h2>Todo List</h2>
+
+<div *ngIf="tasks.length === 0">
+  No tasks available.
+</div>
+
+<ul *ngIf="tasks.length > 0">
+  <li *ngFor="let task of tasks">
+    <strong>{{ task.taskName }}</strong>
+    - {{ task.description }}
+    - {{ task.dueDate }}
+    - {{ task.priority }}
+    - <span [ngStyle]="{color: task.done ? 'green' : 'red'}">
+        {{ task.done ? 'Completed' : 'Pending' }}
+      </span>
+  </li>
+</ul>
